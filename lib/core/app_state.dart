@@ -81,6 +81,11 @@ class OrderModel {
     required this.createdAt,
   });
 
+  static String _orderStatus(dynamic raw) {
+    final s = raw?.toString().toUpperCase() ?? 'PENDING';
+    return s == 'ACTIVATION_PENDING' ? 'PENDING' : s;
+  }
+
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     final price = poishaToBdt(json['price'] ?? json['amount']);
 
@@ -92,9 +97,9 @@ class OrderModel {
       id: json['id']?.toString() ?? json['_id']?.toString() ?? '',
       offerTitle: title.toString(),
       operator: op,
-      phone: json['phone']?.toString() ?? json['recipientPhone']?.toString() ?? '',
+      phone: json['phone']?.toString() ?? json['recipientPhone']?.toString() ?? json['userPhone']?.toString() ?? '',
       price: price,
-      status: json['status']?.toString().toUpperCase() ?? 'PENDING',
+      status: _orderStatus(json['orderStatus'] ?? json['status']),
       createdAt: json['createdAt']?.toString() ?? '',
     );
   }
