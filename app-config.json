@@ -1,27 +1,27 @@
 {
   "apiBaseUrl": "https://alokito-telecom-backend-7coy.onrender.com/api/v1",
   "customer": {
-    "latestVersion": "1.1.1",
-    "buildNumber": 12,
-    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.0/drive-offer-customer.apk",
-    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.0/drive-offer-customer-v7a.apk",
+    "latestVersion": "1.1.3",
+    "buildNumber": 14,
+    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.3/drive-offer-customer.apk",
+    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.3/drive-offer-customer-v7a.apk",
     "sizeMb": 21,
     "forceUpdate": false,
-    "releaseNotes": "নতুন সার্ভারে স্থানান্তর ও স্থিতিশীলতা উন্নতি।"
+    "releaseNotes": "মোবাইল রিচার্জ: হোম পেজ থেকে ওয়ালেটের টাকায় রিচার্জ করুন, প্রতি ১০০০ টাকায় ২০ টাকা বোনাস। এডমিন অ্যাপে রিচার্জের আলাদা পেজ।"
   },
   "admin": {
-    "latestVersion": "1.1.1",
-    "buildNumber": 12,
-    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.0/drive-offer-admin.apk",
-    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.0/drive-offer-admin-v7a.apk",
+    "latestVersion": "1.1.3",
+    "buildNumber": 14,
+    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.3/drive-offer-admin.apk",
+    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.3/drive-offer-admin-v7a.apk",
     "sizeMb": 22,
     "forceUpdate": false,
-    "releaseNotes": "নতুন সার্ভারে স্থানান্তর: পুরনো সার্ভার ঠিকানা স্বয়ংক্রিয়ভাবে নতুন ঠিকানায় বদলে যাবে।"
+    "releaseNotes": "মোবাইল রিচার্জ: হোম পেজ থেকে ওয়ালেটের টাকায় রিচার্জ করুন, প্রতি ১০০০ টাকায় ২০ টাকা বোনাস। এডমিন অ্যাপে রিচার্জের আলাদা পেজ।"
   },
   "listener": {
     "latestVersion": "1.0.4",
-    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.0/driver-sms-listener.apk",
-    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.0/driver-sms-listener-v7a.apk",
+    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.3/driver-sms-listener.apk",
+    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.3/driver-sms-listener-v7a.apk",
     "sizeMb": 30
   },
   "support": {
