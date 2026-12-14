@@ -224,7 +224,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                   ),
                 ),
                 validator: (v) =>
-                    (v == null || v.trim().length < 4) ? 'সঠিক ৪-৬ ডিজিটের পিন নম্বর দিন।' : null,
+                    (v == null || v.trim().length < 4) ? 'সঠিক ৪-৮ ডিজিটের পিন নম্বর দিন।' : null,
               ),
               const SizedBox(height: 24),
               SizedBox(
