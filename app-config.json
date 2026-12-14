@@ -19,7 +19,7 @@
     "releaseNotes": "সার্ভার পরিবর্তন: অ্যাপ এখন নতুন সার্ভারে চলে। মোবাইল রিচার্জ ফিচার সহ।"
   },
   "listener": {
-    "latestVersion": "1.0.4",
+    "latestVersion": "1.0.6",
     "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.4/driver-sms-listener.apk",
     "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.4/driver-sms-listener-v7a.apk",
     "sizeMb": 30
