@@ -432,6 +432,25 @@ class CustomerApiService {
     return _parse(res);
   }
 
+  Future<Map<String, dynamic>> createRecharge({
+    required String operatorId,
+    required String recipientPhone,
+    required int amount,
+    required String pin,
+  }) async {
+    final res = await http.post(
+      Uri.parse('$_baseUrl/orders/recharge'),
+      headers: _headers(),
+      body: jsonEncode({
+        'operatorId': operatorId,
+        'phone': recipientPhone.trim(),
+        'amount': amount,
+        'pin': pin.trim(),
+      }),
+    );
+    return _parse(res);
+  }
+
   Future<Map<String, dynamic>> getOrders({int page = 1, int limit = 20}) async {
     final res = await etagGet(
       Uri.parse('$_baseUrl/orders?page=$page&limit=$limit'),

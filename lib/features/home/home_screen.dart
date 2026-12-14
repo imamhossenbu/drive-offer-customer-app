@@ -10,6 +10,7 @@ import '../../core/widgets/prayer_times_card.dart';
 import '../notifications/notifications_screen.dart';
 import '../offers/offer_detail_sheet.dart';
 import '../wallet/transaction_history_screen.dart';
+import '../recharge/recharge_screen.dart';
 import '../../core/support_launcher.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -800,6 +801,17 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildQuickActionGrid(BuildContext context, AppState app) {
     final actions = [
+      {
+        'title': app.isBn ? 'মোবাইল রিচার্জ' : 'Recharge',
+        'icon': Icons.phone_android,
+        'color': const Color(0xFF0EA5E9),
+        'action': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const RechargeScreen()),
+          );
+        },
+      },
       {
         'title': app.isBn ? 'ড্রাইভ অফার' : 'Drive Offers',
         'icon': Icons.flash_on,

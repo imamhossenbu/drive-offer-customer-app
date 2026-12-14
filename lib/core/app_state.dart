@@ -90,7 +90,9 @@ class OrderModel {
     final price = poishaToBdt(json['price'] ?? json['amount']);
 
     final offer = json['offer'] is Map ? json['offer'] : {};
-    final title = json['offerTitle'] ?? offer['title'] ?? offer['name'] ?? 'Data Pack';
+    final title = json['offerType'] == 'RECHARGE'
+        ? 'মোবাইল রিচার্জ ৳${poishaToBdt(json['rechargeAmount'] ?? json['price']).floor()}'
+        : json['offerTitle'] ?? offer['title'] ?? offer['name'] ?? 'Data Pack';
     final op = (json['operator'] ?? offer['operator'] ?? 'GP').toString();
 
     return OrderModel(
