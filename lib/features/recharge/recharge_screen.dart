@@ -4,12 +4,13 @@ import 'package:provider/provider.dart';
 import '../../core/api_service.dart';
 import '../../core/app_state.dart';
 import '../../core/constants.dart';
+import '../../core/money.dart';
 import '../../core/recharge.dart';
 import '../../core/sound_service.dart';
 import '../../core/widgets/operator_badge.dart';
 
 /// Mobile recharge request paid from the wallet.
-/// Wallet is charged the entered amount; the number receives amount + bonus.
+/// The number receives the entered amount; the wallet pays it minus the discount.
 class RechargeScreen extends StatefulWidget {
   const RechargeScreen({super.key});
 
@@ -38,6 +39,15 @@ class _RechargeScreenState extends State<RechargeScreen> {
   };
 
   @override
+  void initState() {
+    super.initState();
+    // Get the latest discount rates set by the admin.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<AppState>().fetchServiceStatus();
+    });
+  }
+
+  @override
   void dispose() {
     _phoneController.dispose();
     _amountController.dispose();
@@ -49,6 +59,16 @@ class _RechargeScreenState extends State<RechargeScreen> {
   String _opCode(Map<String, dynamic> op) => (op['code'] ?? op['name'] ?? '').toString().toUpperCase();
 
   int get _amount => int.tryParse(_amountController.text.trim()) ?? 0;
+
+  /// Poisha the wallet will pay, or null while the rates are not loaded yet.
+  int? _debitPoisha(List<RechargeRule>? rules) =>
+      rules == null ? null : _amount * 100 - rechargeDiscountPoisha(_amount, rules);
+
+  bool _canPay(AppState app) {
+    final debit = _debitPoisha(app.rechargeRules);
+    // Rates unknown: let the server decide.
+    return debit == null || (app.walletBalance * 100).round() >= debit;
+  }
 
   /// Pre-select the operator from the number's prefix; the user can still change it.
   void _onPhoneChanged(String v) {
@@ -73,7 +93,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
     }
     if (!_formKey.currentState!.validate()) return;
 
-    if (app.walletBalance < _amount) {
+    if (!_canPay(app)) {
       _toast(app.isBn ? 'পর্যাপ্ত ব্যালেন্স নেই! আগে ব্যালেন্স যোগ করুন।' : 'Insufficient balance! Please Add Money first.');
       return;
     }
@@ -121,8 +141,8 @@ class _RechargeScreenState extends State<RechargeScreen> {
     final app = context.watch<AppState>();
     final isBn = app.isBn;
     final amount = _amount;
-    final bonus = rechargeBonus(amount);
-    final enough = app.walletBalance >= amount;
+    final debit = _debitPoisha(app.rechargeRules);
+    final enough = _canPay(app);
 
     return Scaffold(
       appBar: AppBar(title: Text(isBn ? 'মোবাইল রিচার্জ' : 'Mobile Recharge')),
@@ -197,11 +217,11 @@ class _RechargeScreenState extends State<RechargeScreen> {
                 ),
                 child: Column(
                   children: [
-                    _row('নম্বরে যাবে', '${amount + bonus} ৳', bold: true),
-                    _row('বোনাস', '$bonus ৳'),
-                    _row('Wallet থেকে কাটবে', '$amount ৳'),
+                    _row('নম্বরে যাবে', '$amount ৳', bold: true),
+                    _row('ছাড়', debit == null ? '...' : '${formatBdt(poishaToBdt(amount * 100 - debit))} ৳'),
+                    _row('Wallet থেকে কাটবে', debit == null ? '...' : '${formatBdt(poishaToBdt(debit))} ৳', bold: true),
                     const Divider(height: 16),
-                    _row('আপনার ব্যালেন্স', '${app.walletBalance.floor()} ৳',
+                    _row('আপনার ব্যালেন্স', '${formatBdt(app.walletBalance)} ৳',
                         color: enough ? AppColors.textPrimary : AppColors.error),
                   ],
                 ),

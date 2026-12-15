@@ -24,4 +24,17 @@ void main() {
     expect(o.offerTitle, 'মোবাইল রিচার্জ ৳1020');
     expect(o.price, 1000);
   });
+
+  test('discounted RECHARGE keeps poisha in the price', () {
+    final o = OrderModel.fromJson({
+      '_id': '4',
+      'orderStatus': 'ACTIVATION_PENDING',
+      'offerType': 'RECHARGE',
+      'price': 32634,
+      'rechargeAmount': 33300,
+      'discountAmount': 666,
+    });
+    expect(o.offerTitle, 'মোবাইল রিচার্জ ৳333');
+    expect(o.price, 326.34);
+  });
 }

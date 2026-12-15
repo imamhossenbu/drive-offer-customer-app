@@ -5,6 +5,7 @@ import 'api_service.dart';
 import 'auth_storage.dart';
 import 'sound_service.dart';
 import 'money.dart';
+import 'recharge.dart';
 
 // ── Typed Models ─────────────────────────────────────────────────────────────
 
@@ -296,6 +297,10 @@ class AppState extends ChangeNotifier {
 
   double get balance => _balance;
   double get walletBalance => _balance;
+
+  /// Wallet discount rules for mobile recharge; null until the server sends them.
+  List<RechargeRule>? _rechargeRules;
+  List<RechargeRule>? get rechargeRules => _rechargeRules;
   double get totalAdded => _totalAdded;
   double get totalSpent => _totalSpent;
   bool get balanceVisible => _balanceVisible;
@@ -592,6 +597,9 @@ class AppState extends ChangeNotifier {
       if (data is Map) {
         if (data['serviceStatus'] is Map) {
           _serviceStatus = Map<String, dynamic>.from(data['serviceStatus'] as Map);
+        }
+        if (data['rechargeRules'] is List) {
+          _rechargeRules = parseRechargeRules(data['rechargeRules'] as List);
         }
         if (data['contactSupport'] is Map) {
           _contactSupport = Map<String, dynamic>.from(data['contactSupport'] as Map);
