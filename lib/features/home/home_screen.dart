@@ -845,7 +845,11 @@ class HomeScreen extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
+      // Every card takes the height of the tallest one, so one-line and
+      // two-line labels sit in cards of the same size.
+      child: IntrinsicHeight(
+        child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: actions.map((item) {
           return Expanded(
             child: InkWell(
@@ -860,7 +864,7 @@ class HomeScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 4),
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.fromLTRB(4, 12, 4, 10),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
@@ -884,12 +888,18 @@ class HomeScreen extends StatelessWidget {
                       child: Icon(item['icon'] as IconData, color: item['color'] as Color, size: 22),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      item['title'] as String,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    // The label fills the space under the icon and is centred
+                    // in it, so icons line up across cards whatever the label.
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          item['title'] as String,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 11, height: 1.3, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -897,6 +907,7 @@ class HomeScreen extends StatelessWidget {
             ),
           );
         }).toList(),
+        ),
       ),
     );
   }
