@@ -1,13 +1,13 @@
 {
   "apiBaseUrl": "https://alokito-telecom-backend-sqgt.onrender.com/api/v1",
   "customer": {
-    "latestVersion": "1.1.5",
-    "buildNumber": 16,
-    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.5/drive-offer-customer.apk",
-    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.5/drive-offer-customer-v7a.apk",
+    "latestVersion": "1.1.6",
+    "buildNumber": 17,
+    "downloadUrl": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.6/drive-offer-customer.apk",
+    "downloadUrlV7a": "https://github.com/imamhossenbu/drive-offer-customer-app/releases/download/v1.1.6/drive-offer-customer-v7a.apk",
     "sizeMb": 20,
-    "forceUpdate": true,
-    "releaseNotes": "রিচার্জে এখন Wallet থেকে কম টাকা কাটবে (১০০ টাকায় ৯৮ টাকা)। রেজিস্ট্রেশনে আর NID লাগবে না।"
+    "forceUpdate": false,
+    "releaseNotes": "প্রোফাইল থেকে নিজেই অ্যাকাউন্ট মুছে ফেলা যায়। রেজিস্ট্রেশনে শর্তাবলি আর গোপনীয়তা নীতির লিংক যোগ হয়েছে।"
   },
   "admin": {
     "latestVersion": "1.1.5",
