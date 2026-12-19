@@ -75,6 +75,10 @@ class AppConstants {
   static const String appNameEn = 'Alokito Telecom';
   static const String appTagline = 'সেরা ড্রাইভ অফার ও ইনস্ট্যান্ট রিচার্জ';
   static const String appTaglineEn = 'Best Drive Offers & Instant Top-Up';
+
+  // Legal pages on the public website
+  static const String privacyPolicyUrl = 'https://imamhossenbu.github.io/alokito-telecom-website/privacy/';
+  static const String termsUrl = 'https://imamhossenbu.github.io/alokito-telecom-website/terms/';
   
   // Default API Endpoint
   static const String defaultBaseUrl = 'https://alokito-telecom-backend-sqgt.onrender.com/api/v1';

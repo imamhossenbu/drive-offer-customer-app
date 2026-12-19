@@ -527,6 +527,123 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  void _handleDeleteAccount(BuildContext context) {
+    final app = context.read<AppState>();
+    final bn = app.isBn;
+    final pinCtrl = TextEditingController();
+    String? error;
+    bool busy = false;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) {
+          Future<void> submit() async {
+            setLocal(() {
+              busy = true;
+              error = null;
+            });
+            try {
+              await CustomerApiService.instance.deleteAccount(pin: pinCtrl.text.trim());
+              if (!ctx.mounted) return;
+              Navigator.pop(ctx);
+              await app.logout();
+              if (!context.mounted) return;
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false,
+              );
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(bn ? 'আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে।' : 'Your account has been deleted.')),
+              );
+            } on ApiException catch (e) {
+              setLocal(() {
+                busy = false;
+                error = e.message;
+              });
+            } catch (_) {
+              setLocal(() {
+                busy = false;
+                error = bn ? 'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।' : 'Check your connection and try again.';
+              });
+            }
+          }
+
+          final balance = app.balance;
+          return AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            title: Text(
+              bn ? 'অ্যাকাউন্ট মুছে ফেলবেন?' : 'Delete your account?',
+              style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.bold),
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    bn
+                        ? 'আপনার নাম, মোবাইল নম্বর, ইমেইল, প্রোফাইল ছবি আর NID-এর তথ্য স্থায়ীভাবে মুছে যাবে। এটা আর ফেরানো যাবে না। হিসাবের জন্য লেনদেনের রেকর্ড আপনার নাম ছাড়া রাখা হবে।'
+                        : 'Your name, phone, email, profile photo and NID details will be erased permanently. This cannot be undone. Transaction records are kept without your name.',
+                    style: const TextStyle(fontSize: 13.5, height: 1.5),
+                  ),
+                  if (balance > 0) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.error.withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        bn
+                            ? 'আপনার ওয়ালেটে ৳${balance.toStringAsFixed(2)} আছে। অ্যাকাউন্ট মুছলে এই টাকা আর ফেরত পাওয়া যাবে না। আগে খরচ করে নিন।'
+                            : 'You have ৳${balance.toStringAsFixed(2)} in your wallet. It will be lost when the account is deleted. Spend it first.',
+                        style: const TextStyle(fontSize: 13, color: AppColors.error, fontWeight: FontWeight.w600, height: 1.45),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: pinCtrl,
+                    enabled: !busy,
+                    obscureText: true,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    onChanged: (_) => setLocal(() => error = null),
+                    decoration: InputDecoration(
+                      labelText: bn ? 'নিশ্চিত করতে আপনার পিন দিন' : 'Enter your PIN to confirm',
+                      counterText: '',
+                      errorText: error,
+                      errorMaxLines: 3,
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: busy ? null : () => Navigator.pop(ctx),
+                child: Text(bn ? 'বাতিল' : 'Cancel'),
+              ),
+              ElevatedButton(
+                onPressed: busy || pinCtrl.text.trim().length < 4 ? null : submit,
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+                child: busy
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                    : Text(bn ? 'মুছে ফেলুন' : 'Delete', style: const TextStyle(color: Colors.white)),
+              ),
+            ],
+          );
+        },
+      ),
+    ).whenComplete(pinCtrl.dispose);
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
@@ -869,6 +986,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.bold),
                     ),
                     onTap: () => _handleLogout(context),
+                  ),
+                  const Divider(height: 1),
+
+                  // Delete account
+                  ListTile(
+                    leading: const Icon(Icons.delete_forever_outlined, color: AppColors.error),
+                    title: Text(
+                      app.isBn ? 'অ্যাকাউন্ট মুছে ফেলুন' : 'Delete Account',
+                      style: const TextStyle(color: AppColors.error),
+                    ),
+                    subtitle: Text(app.isBn ? 'আপনার সব ব্যক্তিগত তথ্য স্থায়ীভাবে মুছে যাবে' : 'Permanently erase your personal data'),
+                    onTap: () => _handleDeleteAccount(context),
                   ),
                 ],
               ),

@@ -1,6 +1,8 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/api_service.dart';
 import '../../core/app_state.dart';
 import '../../core/constants.dart';
@@ -29,11 +31,19 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   bool _obscurePin = true;
   bool _obscureConfirmPin = true;
 
-  // Step 2: Review & Agreement
-  bool _agreedToTerms = true;
+  // Step 2: Review & Agreement. Must be ticked by the customer, never pre-ticked.
+  bool _agreedToTerms = false;
+  final _termsTap = TapGestureRecognizer();
+  final _privacyTap = TapGestureRecognizer();
+
+  void _openLegal(String url) {
+    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
 
   @override
   void dispose() {
+    _termsTap.dispose();
+    _privacyTap.dispose();
     _pageController.dispose();
     _nameController.dispose();
     _phoneController.dispose();
@@ -85,7 +95,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     if (!_agreedToTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please accept the Terms and Conditions to proceed'),
+          content: Text('এগোতে শর্তাবলি ও গোপনীয়তা নীতিতে টিক দিন। / Please accept the Terms and Privacy Policy.'),
           backgroundColor: AppColors.error,
         ),
       );
@@ -489,13 +499,27 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             value: _agreedToTerms,
             activeColor: AppColors.primary,
             controlAffinity: ListTileControlAffinity.leading,
-            title: Text(
-              app.isBn
-                  ? 'আমি ড্রাইভ অফার প্ল্যাটফর্মের সকল নিয়ম, শর্তাবলী ও গোপনীয়তা নীতি মেনে নিচ্ছি।'
-                  : 'I agree to the Terms & Conditions and Privacy Policy.',
-              style: const TextStyle(fontSize: 12.5),
+            title: Text.rich(
+              TextSpan(
+                style: const TextStyle(fontSize: 12.5, color: AppColors.textBody),
+                children: [
+                  TextSpan(text: app.isBn ? 'আমি আলোকিত টেলিকমের ' : 'I agree to the '),
+                  TextSpan(
+                    text: app.isBn ? 'শর্তাবলি' : 'Terms',
+                    style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600, decoration: TextDecoration.underline),
+                    recognizer: _termsTap..onTap = () => _openLegal(AppConstants.termsUrl),
+                  ),
+                  TextSpan(text: app.isBn ? ' ও ' : ' and '),
+                  TextSpan(
+                    text: app.isBn ? 'গোপনীয়তা নীতি' : 'Privacy Policy',
+                    style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600, decoration: TextDecoration.underline),
+                    recognizer: _privacyTap..onTap = () => _openLegal(AppConstants.privacyPolicyUrl),
+                  ),
+                  TextSpan(text: app.isBn ? ' পড়ে মেনে নিচ্ছি।' : ' of Alokito Telecom.'),
+                ],
+              ),
             ),
-            onChanged: (v) => setState(() => _agreedToTerms = v ?? true),
+            onChanged: (v) => setState(() => _agreedToTerms = v ?? false),
           ),
         ],
       ),

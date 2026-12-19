@@ -504,6 +504,18 @@ class CustomerApiService {
     return _parse(res);
   }
 
+  /// Permanently deletes the logged-in customer's account (PIN required).
+  /// The server refuses with code ACCOUNT_HAS_PENDING_ACTIVITY while an order
+  /// or top-up is still pending.
+  Future<Map<String, dynamic>> deleteAccount({required String pin}) async {
+    final res = await http.post(
+      Uri.parse('$_baseUrl/users/me/delete'),
+      headers: _headers(),
+      body: jsonEncode({'pin': pin}),
+    );
+    return _parse(res);
+  }
+
   Future<Map<String, dynamic>> uploadProfileImage({
     Uint8List? bytes,
     String? path,
